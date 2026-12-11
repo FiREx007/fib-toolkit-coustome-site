@@ -25,6 +25,19 @@
     --gold-glow:0 0 40px rgba(var(--gold-rgb),.16);
     --ease:cubic-bezier(.22,1,.36,1);
   }
+  /* --------------------------------------------------------------------------
+   Enhanced Micro-interactions (frontend-design refinement)
+   -------------------------------------------------------------------------- */
+  .btn, .status, .path, .quick a, footer{transition:transform 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease)}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn-primary:hover{box-shadow:0 20px 44px rgba(var(--gold-rgb),.3)}
+  .btn-ghost:hover{border-color:rgba(var(--gold-rgb),.45);color:#fff;background:rgba(var(--gold-rgb),.07)}
+  .status:hover{border-color:var(--line-2);background:rgba(255,255,255,.05)}
+  .path:hover{border-color:rgba(var(--gold-rgb),.3)}
+  .quick a:hover{color:var(--gold);border-color:rgba(var(--gold-rgb),.5)}
+  footer:hover{border-color:rgba(var(--gold-rgb),.2)}
+  /* Focus ring for accessibility */
+  :focus-visible{outline:2px solid rgba(var(--accent-rgb),.78);outline-offset:3px;border-radius:6px}
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
@@ -56,6 +69,9 @@
     opacity:.5;animation:scan 9s linear infinite
   }
   @keyframes scan{0%{transform:translateY(-2vh);opacity:0}8%{opacity:.5}92%{opacity:.5}100%{transform:translateY(102vh);opacity:0}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .code{animation:bounce 2s ease-in-out infinite}
 
   .bar{
     position:relative;z-index:2;display:flex;align-items:center;gap:16px;
